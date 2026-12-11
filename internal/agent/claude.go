@@ -1710,6 +1710,14 @@ func claudeIn(at place) *Agent {
 			for _, t := range claudeTiers {
 				refs = append(refs, tiers[t])
 			}
+			// the subagents' own model too, handed Claude Code at its effort
+			// as a tier's is: matched by that id, a 200K model picked for
+			// them at high ran at the 1M Claude Code takes a model it
+			// doesn't know for, though its bare id had its own entry
+			sub := env("CLAUDE_CODE_SUBAGENT_MODEL")
+			if m, _ := tierAt(sub); isMagpie(m) {
+				refs = append(refs, sub)
+			}
 			// and the models /model offers, each of which it may run on
 			refs = append(refs, pickerRefs()...)
 			for _, v := range refs {
